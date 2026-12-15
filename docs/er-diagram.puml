@@ -1,0 +1,93 @@
+@startuml
+!pragma layout smetana
+
+hide circle
+hide methods
+skinparam dpi 144
+skinparam linetype polyline
+skinparam nodesep 64
+skinparam ranksep 86
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam defaultFontColor #000000
+skinparam ArrowColor #181818
+skinparam class {
+    BackgroundColor #F1F1F1
+    BorderColor #181818
+    BorderThickness 0.5
+    FontColor #000000
+    FontStyle plain
+}
+
+entity "categories\nКатегории" as categories {
+    * id : INTEGER <<PK>>
+    --
+    * name : TEXT <<AK>>
+}
+
+entity "app_users\nПользователи" as app_users {
+    * id : INTEGER <<PK>>
+    --
+    * username : TEXT <<AK>>
+    * display_name : TEXT
+    * password_hash : TEXT
+    * role : TEXT
+    * created_at : TIMESTAMPTZ
+}
+
+entity "equipment_items\nЭкземпляры оборудования" as equipment_items {
+    * id : INTEGER <<PK>>
+    --
+    * category_id : INTEGER <<FK>>
+    * inventory_code : TEXT <<AK>>
+    * name : TEXT
+    * description : TEXT
+    * active : BOOLEAN
+    * created_at : TIMESTAMPTZ
+}
+
+entity "loans\nВыдачи" as loans {
+    * id : INTEGER <<PK>>
+    --
+    * equipment_id : INTEGER <<FK>>
+    borrower_id : INTEGER <<FK>>
+    * borrower_name : TEXT
+    * issued_at : TIMESTAMPTZ
+    * due_at : TIMESTAMPTZ
+    returned_at : TIMESTAMPTZ
+}
+
+entity "sessions\nСеансы" as sessions {
+    * token_hash : TEXT <<PK>>
+    --
+    * user_id : INTEGER <<FK>>
+    * expires_at : TIMESTAMPTZ
+}
+
+entity "audit_events\nЖурнал действий" as audit_events {
+    * occurred_at : TIMESTAMPTZ <<PK>>
+    * id : BIGINT <<PK>>
+    --
+    actor_id : INTEGER <<FK>>
+    * actor_name : TEXT
+    * action : TEXT
+    * entity_type : TEXT
+    entity_id : INTEGER
+    * details : JSONB
+}
+
+entity "schema_migrations\nМиграции схемы" as schema_migrations {
+    * version : TEXT <<PK>>
+    --
+    * applied_at : TIMESTAMPTZ
+}
+
+categories ||--o{ equipment_items
+equipment_items ||--o{ loans
+app_users |o--o{ loans
+app_users ||--o{ sessions
+app_users |o--o{ audit_events
+
+@enduml

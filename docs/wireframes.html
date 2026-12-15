@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Точка проката — макеты экранов</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #242424; background: #f3f3f3; font: 15px/1.45 system-ui, sans-serif }
+    main { max-width: 930px; margin: auto; padding: 36px 20px }
+    h1 { margin: 0 0 6px; font-size: 28px }
+    h2 { margin: 0 0 7px; font-size: 18px }
+    h3 { margin: 0; font-size: 17px }
+    p { margin: 0 0 10px }
+    figure { margin: 27px 0; break-inside: avoid }
+    figcaption { margin-top: 6px; color: #484848; font-size: 13px }
+    .frame { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 225px; border: 1px solid #848484; background: white }
+    .sign-in { grid-template-columns: 1fr 1fr; min-height: 260px }
+    .side, .brand { display: grid; align-content: start; gap: 5px; background: #e7e7e7; border-right: 1px solid #848484; padding: 13px }
+    .brand { place-content: center; padding: 20px }
+    .brand strong { font-size: 24px }
+    .side strong { margin-bottom: 5px }
+    .side span { padding: 2px 6px; border: 1px solid transparent; font-size: 13px }
+    .side [aria-current] { border-color: #9c9c9c; background: white }
+    .side small { margin-top: 14px; padding-left: 6px }
+    .screen { min-width: 0; padding: 14px }
+    .form { display: grid; gap: 7px; align-content: center; width: min(250px, 100%); margin: auto; padding: 20px }
+    .form-field { display: grid; gap: 3px; font-size: 12px }
+    .form .field { min-height: 27px }
+    .bar, .tools, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+    .bar { justify-content: space-between; margin-bottom: 11px }
+    .tools { margin: 7px 0 }
+    .actions { justify-content: flex-end; margin-top: 5px }
+    .button, .field { display: inline-block; border: 1px solid #8e8e8e; padding: 3px 8px; background: white; font-size: 12px }
+    .primary { background: #e5e5e5; font-weight: 650 }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px }
+    .metrics div { border: 1px solid #9c9c9c; padding: 6px 8px; font-size: 12px }
+    .metrics b { display: block; font-size: 18px }
+    .table { overflow-x: auto }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px }
+    th { background: #f0f0f0 }
+    th, td { padding: 5px 7px; border: 1px solid #ababab }
+    .dialog-frame { display: grid; place-items: center; padding: 16px; background: #e7e7e7; border: 1px solid #848484 }
+    .dialog { width: min(360px, 100%); padding: 14px; border: 1px solid #848484; background: white }
+    .dialog .form { width: auto; margin: 0; padding: 0 }
+    @media (max-width: 540px) {
+      .frame { grid-template-columns: 1fr }
+      .side { display: flex; flex-wrap: wrap; align-items: center }
+      .side, .brand { border-right: 0; border-bottom: 1px solid #848484 }
+      .side strong { flex-basis: 100%; margin-bottom: 0 }
+      .side small { margin-top: 0 }
+    }
+    @media print {
+      body { background: white; print-color-adjust: exact }
+      main { max-width: none; padding: 0 }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Точка проката</h1>
+    <p>Проволочные макеты основных экранов</p>
+
+    <figure>
+      <h2>Вход</h2>
+      <div class="frame sign-in">
+        <div class="brand"><strong>Точка проката</strong><span>Учёт оборудования клуба</span></div>
+        <div class="form">
+          <h3>Вход в систему</h3>
+          <div class="form-field">Логин <span class="field" aria-hidden="true"></span></div>
+          <div class="form-field">Пароль <span class="field" aria-hidden="true"></span></div>
+          <span class="button primary">Войти</span>
+        </div>
+      </div>
+      <figcaption>Форма принимает логин и пароль. Сообщение об ошибке появляется рядом с формой.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>Каталог оборудования</h2>
+      <div class="frame">
+        <div class="side">
+          <strong>Точка проката</strong><span aria-current="page">Каталог</span><span>Выдачи</span><span>Пользователи</span><span>Журнал</span><small>Администратор / Выйти</small>
+        </div>
+        <div class="screen">
+          <div class="bar"><h3>Каталог оборудования</h3><span class="button primary">Добавить оборудование</span></div>
+          <div class="metrics"><div><b>18</b>Всего</div><div><b>14</b>Доступно</div><div><b>4</b>На руках</div></div>
+          <div class="tools"><span class="field">Название или инвентарный код</span><span class="field">Все категории ▾</span><span class="field">Все статусы ▾</span></div>
+          <div class="table">
+            <table><thead><tr><th>Оборудование</th><th>Код</th><th>Категория</th><th>Статус</th><th>Действия</th></tr></thead>
+              <tbody><tr><td>Фотоаппарат</td><td>ФОТ-01</td><td>Фото и видео</td><td>Доступно</td><td>Выдать / Изменить</td></tr>
+                <tr><td>Штатив</td><td>ФОТ-02</td><td>Фото и видео</td><td>На руках</td><td>Изменить</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figcaption>Фильтры над таблицей. Выдача и редактирование начинаются с выбранной строки.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>Оформление выдачи</h2>
+      <div class="dialog-frame">
+        <div class="dialog">
+          <div class="bar"><h3>Выдать оборудование</h3><span aria-hidden="true">×</span></div>
+          <div class="form">
+            <p>Фотоаппарат / ФОТ-01</p>
+            <div class="form-field">Кому выдать <span class="field">Участник клуба ▾</span></div>
+            <div class="form-field">Срок возврата <span class="field">ДД.ММ.ГГГГ ЧЧ:ММ</span></div>
+            <div class="actions"><span class="button">Отмена</span><span class="button primary">Выдать</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Администратор выбирает получателя. В форме участника получатель определяется по его учётной записи.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>Выдачи</h2>
+      <div class="frame">
+        <div class="side">
+          <strong>Точка проката</strong><span>Каталог</span><span aria-current="page">Выдачи</span><small>Участник / Выйти</small>
+        </div>
+        <div class="screen">
+          <div class="bar"><h3>Мои выдачи</h3></div>
+          <div class="tools"><span class="field">Поиск по оборудованию</span><span class="field">Все состояния ▾</span></div>
+          <div class="table">
+            <table><thead><tr><th>Оборудование</th><th>Дата выдачи</th><th>Срок</th><th>Статус</th><th>Действия</th></tr></thead>
+              <tbody><tr><td>Фотоаппарат</td><td>12.12</td><td>16.12</td><td>На руках</td><td>Вернуть</td></tr>
+                <tr><td>Радиомикрофон</td><td>04.12</td><td>06.12</td><td>Возвращено</td><td>—</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figcaption>Участник видит свои записи. В представлении администратора доступен весь список.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>Пользователи</h2>
+      <div class="frame">
+        <div class="side">
+          <strong>Точка проката</strong><span>Каталог</span><span>Выдачи</span><span aria-current="page">Пользователи</span><span>Журнал</span><small>Администратор / Выйти</small>
+        </div>
+        <div class="screen">
+          <div class="bar"><h3>Пользователи</h3><span class="button primary">Добавить пользователя</span></div>
+          <div class="table">
+            <table><thead><tr><th>Имя</th><th>Логин</th><th>Роль</th><th>Действия</th></tr></thead>
+              <tbody><tr><td>Руководитель клуба</td><td>admin</td><td>Администратор</td><td>—</td></tr>
+                <tr><td>Участник клуба</td><td>member</td><td>Участник</td><td>Удалить</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figcaption>При создании указываются имя, логин, пароль и роль. Удаление запрашивает подтверждение.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>Журнал</h2>
+      <div class="frame">
+        <div class="side">
+          <strong>Точка проката</strong><span>Каталог</span><span>Выдачи</span><span>Пользователи</span><span aria-current="page">Журнал</span><small>Администратор / Выйти</small>
+        </div>
+        <div class="screen">
+          <div class="bar"><h3>Журнал действий</h3></div>
+          <div class="tools"><span class="field">Все действия ▾</span><span class="field">С даты</span><span class="field">По дату</span><span class="button primary">Применить</span><span class="button">Сбросить</span></div>
+          <div class="table">
+            <table><thead><tr><th>Время (Минск)</th><th>Действие</th><th>Кто</th><th>Объект</th><th>Партиция</th><th>Данные</th></tr></thead>
+              <tbody><tr><td>12.12 14:36</td><td>Выдача</td><td>Участник клуба</td><td>Выдача № 17</td><td>audit_events_2026_12</td><td>Детали</td></tr>
+                <tr><td>12.12 14:31</td><td>Вход</td><td>Участник клуба</td><td>Пользователь № 2</td><td>audit_events_2026_12</td><td>—</td></tr></tbody>
+            </table>
+          </div>
+          <div class="actions"><span class="button">Назад</span><span class="button">Дальше</span></div>
+        </div>
+      </div>
+      <figcaption>Хронология действий с фильтрами по диапазону дат и виду события.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
